@@ -61,8 +61,12 @@ export function parseVslFileUrl(raw: string | undefined): string | null {
 
 export const CALENDLY_URL = parseCalendlyUrl(process.env.NEXT_PUBLIC_CALENDLY_URL);
 export const VSL_EMBED_URL = parseVslEmbedUrl(process.env.NEXT_PUBLIC_VSL_EMBED_URL);
-export const VSL_VIDEO_URL = parseVslFileUrl(process.env.NEXT_PUBLIC_VSL_VIDEO_URL);
-export const VSL_POSTER_URL = parseVslFileUrl(process.env.NEXT_PUBLIC_VSL_POSTER_URL);
+// With no env value set, the overview video shipped in /public is used.
+const customVideoUrl = parseVslFileUrl(process.env.NEXT_PUBLIC_VSL_VIDEO_URL);
+export const VSL_VIDEO_URL = customVideoUrl ?? "/leadsync-overview.mp4";
+export const VSL_POSTER_URL =
+  parseVslFileUrl(process.env.NEXT_PUBLIC_VSL_POSTER_URL) ??
+  (customVideoUrl ? null : "/leadsync-overview-poster.jpg");
 
 /** Meta Pixel ID: digits only. Unset or malformed means the Pixel and its consent notice are off. */
 function parsePixelId(raw: string | undefined): string | null {

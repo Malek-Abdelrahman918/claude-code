@@ -6,7 +6,7 @@ import { BOOKING_PATH, VSL_EMBED_URL, VSL_POSTER_URL, VSL_VIDEO_URL } from "../l
 // The video is chosen from environment variables (see app/lib/config.ts):
 //   NEXT_PUBLIC_VSL_EMBED_URL  -> YouTube / Vimeo / Loom / Wistia embed (takes precedence)
 //   NEXT_PUBLIC_VSL_VIDEO_URL  -> a direct https link to a file you host
-// With neither set, a clear placeholder is shown. Nothing autoplays.
+// With neither set, the video in /public is used (see app/lib/config.ts). Nothing autoplays.
 export default function Vsl() {
   return (
     <div className="vsl" id="vsl">
