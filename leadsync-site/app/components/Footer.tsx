@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
+import WhatsAppLink from "./WhatsAppLink";
 import { BOOKING_PATH } from "../lib/config";
 
 export default function Footer() {
@@ -47,9 +48,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://wa.me/201142339381" target="_blank" rel="noopener noreferrer">
+                <WhatsAppLink href="https://wa.me/201142339381" label="WhatsApp (footer)">
                   WhatsApp
-                </a>
+                </WhatsAppLink>
               </li>
               <li><a href="mailto:Outreach@useleadsync.com">Email</a></li>
               <li><Link href="/about#contact">Contact form</Link></li>
