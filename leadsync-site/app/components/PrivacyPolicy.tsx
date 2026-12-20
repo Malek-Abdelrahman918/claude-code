@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
     <section className="section section--compact on-dark" aria-label="Privacy policy">
       <div className="wrap">
         <div className="policy">
-          <p className="small policy__meta">Last updated: 31 October 2026</p>
+          <p className="small policy__meta">Last updated: 20 December 2026</p>
 
           <h2 id="who">1. Who we are</h2>
           <p>
@@ -50,7 +50,9 @@ export default function PrivacyPolicy() {
           <h3>Advertising measurement (only if you accept)</h3>
           <p>
             If you press Accept on the cookie notice, we load the Meta Pixel (Facebook and Instagram). It records
-            that you visited pages of this site and lets us measure how our ads perform. Meta receives your IP address,
+            that you visited pages of this site and lets us measure how our ads perform. It also records when you
+            send the booking or contact form, book a call, or tap the WhatsApp link (only that it happened, never what
+            you wrote). Meta receives your IP address,
             browser details, the pages you view and identifiers stored in cookies. Meta uses this data under its own
             policies and is a separate controller for its own purposes. Legal basis: your consent. If you decline, or
             never choose, none of this runs.

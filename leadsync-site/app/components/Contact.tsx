@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { trackEvent } from "../lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -48,6 +49,7 @@ export default function Contact() {
         );
       }
 
+      trackEvent("Contact", { content_name: "Contact form" });
       setStatus("success");
       form.reset();
     } catch (err) {
@@ -156,7 +158,13 @@ export default function Contact() {
             <p className="tag">Prefer to write directly?</p>
             <ul className="channels">
               <li>
-                <a className="channel" href="https://wa.me/201142339381" target="_blank" rel="noopener noreferrer">
+                <a
+                  className="channel"
+                  href="https://wa.me/201142339381"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("Contact", { content_name: "WhatsApp" })}
+                >
                   <span className="tag">WhatsApp</span>
                   <span className="channel__value">+20 114 233 9381</span>
                   <ArrowUpRight size={20} className="arrow" aria-hidden="true" />

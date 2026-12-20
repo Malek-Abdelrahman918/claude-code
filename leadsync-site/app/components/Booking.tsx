@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CALENDLY_URL, CONTACT_EMAIL, WHATSAPP_URL } from "../lib/config";
+import { trackEvent } from "../lib/track";
 import {
   BUDGETS,
   CHALLENGES,
@@ -95,7 +96,13 @@ function BookingFallback({ notConfigured, onRetry }: { notConfigured: boolean; o
         <a className="btn" href={`mailto:${CONTACT_EMAIL}?subject=Discovery%20call`}>
           Email {CONTACT_EMAIL}
         </a>
-        <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn--ghost"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("Contact", { content_name: "WhatsApp" })}
+        >
           WhatsApp
         </a>
         {!notConfigured && onRetry && (
@@ -127,6 +134,7 @@ function CalendlyStep({ name, email }: { name: string; email: string }) {
       if (e.origin !== "https://calendly.com") return;
       const event = e.data && typeof e.data === "object" ? (e.data as { event?: unknown }).event : undefined;
       if (typeof event !== "string" || !event.startsWith("calendly.")) return;
+      if (event === "calendly.event_scheduled") trackEvent("Schedule", { content_name: "Discovery call" });
       setState((prev) => (event === "calendly.event_scheduled" ? "booked" : prev === "booked" ? prev : "ready"));
     };
     window.addEventListener("message", onMessage);
@@ -262,6 +270,7 @@ export default function Booking() {
 
       // Move on only when the server explicitly confirms the details were received.
       if (res.ok && body?.ok === true) {
+        trackEvent("Lead", { content_name: "Discovery call form" });
         setStatus("idle");
         setStep("book");
         return;
