@@ -13,7 +13,8 @@
 export const BOOKING_PATH = "/book";
 
 /** Fallback contact routes shown if online booking is unavailable. */
-export const CONTACT_EMAIL = "Outreach@useleadsync.com";
+// Temporary address while the useleadsync.com mailboxes are closed. Every page reads this value.
+export const CONTACT_EMAIL = "malekabdelrahmanco@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/201142339381";
 
 function parseHttps(raw: string | undefined): URL | null {

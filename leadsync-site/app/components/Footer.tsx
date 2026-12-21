@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import WhatsAppLink from "./WhatsAppLink";
-import { BOOKING_PATH } from "../lib/config";
+import { BOOKING_PATH, CONTACT_EMAIL } from "../lib/config";
 
 export default function Footer() {
   return (
@@ -52,7 +52,7 @@ export default function Footer() {
                   WhatsApp
                 </WhatsAppLink>
               </li>
-              <li><a href="mailto:Outreach@useleadsync.com">Email</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>Email</a></li>
               <li><Link href="/about#contact">Contact form</Link></li>
             </ul>
           </nav>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL } from "../lib/config";
 import { trackEvent } from "../lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -171,9 +172,9 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a className="channel" href="mailto:Outreach@useleadsync.com">
+                <a className="channel" href={`mailto:${CONTACT_EMAIL}`}>
                   <span className="tag">Email</span>
-                  <span className="channel__value">Outreach@useleadsync.com</span>
+                  <span className="channel__value">{CONTACT_EMAIL}</span>
                   <ArrowUpRight size={20} className="arrow" aria-hidden="true" />
                 </a>
               </li>
